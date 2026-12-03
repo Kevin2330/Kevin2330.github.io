@@ -313,8 +313,8 @@ img { max-width: 100%; display: block; }
 
 .photo-frame {
   width: 260px;
-  height: 260px;
-  border-radius: 50%;
+  max-width: 100%;
+  border-radius: 12px;
   padding: 4px;
   background: linear-gradient(135deg, var(--accent-teal), var(--accent));
   box-shadow: 0 0 40px rgba(100,255,218,0.15);
@@ -328,7 +328,7 @@ img { max-width: 100%; display: block; }
 .photo-placeholder {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: 8px;
   background: #1a2744;
   display: flex;
   align-items: center;
@@ -339,10 +339,9 @@ img { max-width: 100%; display: block; }
   overflow: hidden;
 }
 .photo-placeholder img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
+  height: auto;
 }
 
 /* ── Buttons ── */
@@ -1173,7 +1172,6 @@ img { max-width: 100%; display: block; }
 
   .photo-frame {
     width: 180px;
-    height: 180px;
   }
 
   .about-grid {
