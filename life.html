@@ -80,6 +80,24 @@
       transition: transform 0.5s ease;
     }
     .photo-card:hover img { transform: scale(1.05); }
+    #academic-conferences { scroll-margin-top: 88px; }
+    #academic-conferences .photo-card { color: var(--text-primary); }
+    #academic-conferences .photo-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    #academic-conferences .photo-card img {
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: var(--bg-primary);
+      transform: none;
+    }
+    .conference-caption {
+      display: block;
+      padding: 12px;
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
     .region-divider {
       text-align: center;
       margin: 80px 0 48px;
@@ -134,13 +152,46 @@
   <div class="page-hero">
     <div class="container">
       <h1>Life Beyond Research</h1>
-      <p>A collection of moments from my travels and adventures &mdash; organized by the places that made them special.</p>
+      <p>Photos from academic conferences and travels across the US and China.</p>
     </div>
   </div>
 
   <!-- Gallery -->
   <section class="section">
     <div class="container">
+
+      <section class="location-section" id="academic-conferences" aria-labelledby="academic-conferences-title">
+        <div class="location-header">
+          <h3 id="academic-conferences-title">Academic Conferences</h3>
+          <span class="location-count">6 photos</span>
+        </div>
+        <div class="photo-grid">
+          <a class="photo-card" href="assets/conferences/ceibs-attending.jpg">
+            <img src="assets/conferences/thumbs/ceibs-attending.jpg" alt="Attending a session at CEIBS" loading="lazy" decoding="async">
+            <span class="conference-caption" aria-hidden="true">Attending a session at CEIBS</span>
+          </a>
+          <a class="photo-card" href="assets/conferences/ceibs-symposium.jpg">
+            <img src="assets/conferences/thumbs/ceibs-symposium.jpg" alt="A session at the 7th CEIBS Marketing Symposium" loading="lazy" decoding="async">
+            <span class="conference-caption" aria-hidden="true">A session at the 7th CEIBS Marketing Symposium</span>
+          </a>
+          <a class="photo-card" href="assets/conferences/sufe-marketing.jpg">
+            <img src="assets/conferences/thumbs/sufe-marketing.jpg" alt="Kaiwen at the 6th SUFE Workshop on Marketing Research" loading="lazy" decoding="async">
+            <span class="conference-caption" aria-hidden="true">Kaiwen at the 6th SUFE Workshop on Marketing Research</span>
+          </a>
+          <a class="photo-card" href="assets/conferences/sufe-empirical-io.jpg">
+            <img src="assets/conferences/thumbs/sufe-empirical-io.jpg" alt="SUFE Empirical IO Conference 2026 signage" loading="lazy" decoding="async">
+            <span class="conference-caption" aria-hidden="true">SUFE Empirical IO Conference 2026 signage</span>
+          </a>
+          <a class="photo-card" href="assets/conferences/ucsd-rady.jpg">
+            <img src="assets/conferences/thumbs/ucsd-rady.jpg" alt="Kaiwen at UC San Diego’s Rady School of Management" loading="lazy" decoding="async">
+            <span class="conference-caption" aria-hidden="true">Kaiwen at UC San Diego’s Rady School of Management</span>
+          </a>
+          <a class="photo-card" href="assets/conferences/conference-session.jpg">
+            <img src="assets/conferences/thumbs/conference-session.jpg" alt="Conference session with Kaiwen’s Duke University name placard" loading="lazy" decoding="async">
+            <span class="conference-caption" aria-hidden="true">Conference session with Kaiwen’s Duke University name placard</span>
+          </a>
+        </div>
+      </section>
 
       <!-- ═══ CALIFORNIA ═══ -->
       <div class="region-divider animate-on-scroll"><span>California</span></div>
@@ -460,15 +511,17 @@
 
   <script src="js/main.js"></script>
   <script>
-    // Lightbox for photo cards — loads full-res image on click
+    // Load the larger photo on demand. Conference links also work without JS.
     document.querySelectorAll('.photo-card').forEach(function(card) {
-      card.addEventListener('click', function() {
+      card.addEventListener('click', function(event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         var img = this.querySelector('img');
         var lightbox = document.querySelector('.lightbox');
         var content = lightbox.querySelector('.lightbox-content');
         var caption = lightbox.querySelector('.lightbox-caption');
         if (img && content) {
-          var fullSrc = img.getAttribute('data-full') || img.src;
+          event.preventDefault();
+          var fullSrc = img.getAttribute('data-full') || this.getAttribute('href') || img.src;
           content.innerHTML = '<img src="' + fullSrc + '" alt="' + img.alt + '">';
           if (caption) caption.textContent = img.alt;
         }
